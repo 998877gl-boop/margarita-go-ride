@@ -1,0 +1,15 @@
+modules = ["python-3.11"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["python", "main.py", "--both"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[env]
+PYTHONPATH = "/home/runner/${REPL_SLUG}/alma"

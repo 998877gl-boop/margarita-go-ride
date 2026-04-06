@@ -1,0 +1,13 @@
+:root {
+  --alma-turquoise: #40e0d0;
+  --alma-coral: #ff7f50;
+  --alma-sand: #f6e7c8;
+  --alma-sea: #0c6c84;
+  --alma-deep: #0f3750;
+}
+
+body {
+  background: linear-gradient(180deg, rgba(64, 224, 208, 0.12), rgba(255, 127, 80, 0.08)), var(--alma-sand);
+  color: var(--alma-deep);
+  font-family: "Inter", system-ui, sans-serif;
+}

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alma - Guía de Margarita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --turquoise: #40E0D0;
+      --coral: #FF7F50;
+      --sand: #f7e9cb;
+      --deep-sea: #0f4c5c;
+      --lagoon: #1d7f86;
+      --foam: #fdfcf7;
+      --shadow: 0 20px 45px rgba(15, 76, 92, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(64, 224, 208, 0.35), transparent 28%),
+        radial-gradient(circle at top right, rgba(255, 127, 80, 0.28), transparent 24%),
+        linear-gradient(180deg, #fff8ec 0%, var(--sand) 45%, #fffdf8 100%);
+      color: var(--deep-sea);
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .chat-card,
+    .beach-card,
+    .feature {
+      background: rgba(253, 252, 247, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 76, 92, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(64, 224, 208, 0.28), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(64, 224, 208, 0.16);
+      color: var(--lagoon);
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .tagline {
+      font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+      margin: 14px 0 18px;
+      font-weight: 600;
+      color: var(--lagoon);
+    }
+
+    .lead {
+      font-size: 1.03rem;
+      line-height: 1.7;
+      max-width: 60ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid rgba(15, 76, 92, 0.08);
+      font-weight: 600;
+    }
+
+    .chat-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 420px;
+    }
+
+    .chat-card h2,
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .chat-card p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .chat-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .chat-form textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 18px;
+      border: 1px solid rgba(15, 76, 92, 0.14);
+      padding: 16px;
+      font: inherit;
+      resize: vertical;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--deep-sea);
+    }
+
+    .chat-form button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font: inherit;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--coral), #ff9d63);
+      box-shadow: 0 12px 24px rgba(255, 127, 80, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chat-form button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(255, 127, 80, 0.34);
+    }
+
+    .response-box {
+      min-height: 160px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(64, 224, 208, 0.14), rgba(255, 255, 255, 0.84));
+      border: 1px solid rgba(64, 224, 208, 0.28);
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .response-box.loading {
+      opacity: 0.75;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 24px 0 18px;
+    }
+
+    .feature {
+      padding: 22px;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .beaches {
+      margin-top: 30px;
+    }
+
+    .beach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .beach-card {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .beach-card::before {
+      content: "";
+      position: absolute;
+      top: -35px;
+      right: -35px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(64, 224, 208, 0.24), transparent 70%);
+    }
+
+    .beach-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .beach-card p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .beach-meta {
+      display: inline-flex;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 127, 80, 0.12);
+      color: #b55431;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: rgba(15, 76, 92, 0.78);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .features,
+      .beach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .chat-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 20px, 100%);
+        padding-top: 18px;
+      }
+
+      .hero-card,
+      .chat-card,
+      .feature,
+      .beach-card {
+        border-radius: 20px;
+      }
+
+      .hero-card {
+        padding: 26px 22px;
+      }
+
+      .chat-card,
+      .feature,
+      .beach-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-card">
+        <span class="eyebrow">🌴 Guía local con sabor isleño</span>
+        <h1>Alma</h1>
+        <p class="tagline">Tu guía de Margarita de toda la vida</p>
+        <p class="lead">Consulta rutas, playas, sabores y consejos clave para moverte por la Isla de Margarita con una voz cálida, directa y aterrizada en lo que sí está verificado.</p>
+        <div class="hero-pills">
+          <span class="pill">Aeropuerto PMV</span>
+          <span class="pill">Playa El Agua</span>
+          <span class="pill">Playa El Yaque</span>
+          <span class="pill">Pampatar</span>
+        </div>
+      </article>
+
+      <aside class="chat-card">
+        <h2>Habla con Alma</h2>
+        <p>Escribe tu duda y recibe orientación sobre playas, traslados, gastronomía y seguridad básica en Margarita.</p>
+        <div id="response" class="response-box">Prueba con algo como: “¿Cómo llego a El Yaque desde el aeropuerto?”</div>
+        <form id="chat-form" class="chat-form" action="/api/chat" method="post">
+          <textarea id="message" name="message" placeholder="¿Qué quieres saber de Margarita?" required></textarea>
+          <button type="submit">Enviar consulta</button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="features" aria-label="capacidades principales">
+      <div class="feature">
+        <strong>Orientación práctica</strong>
+        <span>Traslados desde PMV, tiempos estimados y recomendaciones útiles para moverte sin perder tiempo.</span>
+      </div>
+      <div class="feature">
+        <strong>Playas con personalidad</strong>
+        <span>Desde relax frente al mar hasta viento ideal para deportes náuticos o paseos con sabor histórico.</span>
+      </div>
+      <div class="feature">
+        <strong>Respuesta rápida</strong>
+        <span>Consulta por web o Telegram para obtener una guía breve, clara y ajustada al ámbito definido.</span>
+      </div>
+    </section>
+
+    <section class="beaches">
+      <h2 class="section-title">Tres puntos clave de la isla</h2>
+      <div class="beach-grid">
+        <article class="beach-card">
+          <h3>El Agua</h3>
+          <p>La postal clásica de Margarita: arena blanca, mar amplio y ambiente ideal para bajar revoluciones, caminar y aprovechar la mejor luz de mañana o atardecer.</p>
+          <span class="beach-meta">Relax + gastronomía frente al mar</span>
+        </article>
+        <article class="beach-card">
+          <h3>El Yaque</h3>
+          <p>La más cercana al aeropuerto y referencia mundial para kitesurf y windsurf. Agua poco profunda, viento constante y energía de playa activa durante el día.</p>
+          <span class="beach-meta">Viento + deportes náuticos</span>
+        </article>
+        <article class="beach-card">
+          <h3>Pampatar</h3>
+          <p>Pueblo costero con castillo, malecón y feria de empanadas. Mezcla de historia local, comida sabrosa y una tarde-noche con mucho carácter margariteño.</p>
+          <span class="beach-meta">Historia + empanadas + malecón</span>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Alma combina una landing ligera con un chat API para orientar visitantes en Margarita.
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('chat-form');
+    const responseBox = document.getElementById('response');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const messageField = document.getElementById('message');
+      const message = messageField.value.trim();
+
+      if (!message) {
+        responseBox.textContent = 'Escribe un mensaje antes de enviar.';
+        return;
+      }
+
+      responseBox.classList.add('loading');
+      responseBox.textContent = 'Alma está pensando...';
+
+      try {
+        const result = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ message, user_id: 'landing-demo' })
+        });
+
+        const payload = await result.json();
+        if (!result.ok || payload.status !== 'ok') {
+          throw new Error(payload.error || 'No se pudo procesar la consulta.');
+        }
+
+        responseBox.textContent = payload.response;
+      } catch (error) {
+        responseBox.textContent = error.message || 'Ocurrió un error al consultar a Alma.';
+      } finally {
+        responseBox.classList.remove('loading');
+      }
+    });
+  </script>
+</body>
+</html>
