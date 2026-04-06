@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "version": "mvp-v7-escalable",
+    "ambito": ["playa_el_agua", "playa_el_yaque", "pampatar"],
+    "ultima_actualizacion": "2026-04"
+  },
+  "playa_el_agua": {
+    "nombre": "Playa El Agua",
+    "keywords": ["el agua", "agua", "playa agua", "el agua beach"],
+    "descripcion": "La playa más famosa de Margarita. Arena blanca, aguas turquesas, perfecta para relax y fotografía.",
+    "vialidad": "35-40 min desde el aeropuerto PMV. Carretera principal bien señalizada.",
+    "transporte": "Taxi desde aeropuerto ~15-20 USD. Carro alquilado es la mejor opción para independencia.",
+    "gastronomia": "Bulevar gastronómico frente al mar. Variedad de mariscos, arepas y jugos naturales.",
+    "seguridad": "Zona turística bien frecuentada. Evita la playa de noche. Cuida tus pertenencias.",
+    "mejor_momento": "Temprano en la mañana (7-10am) o tarde (4-6pm) para mejor luz y menos gente.",
+    "actividades": "Baño, fotografía, paseos en cuatrimoto, parasailing.",
+    "fauna": "Fragatas y pelícanos sobrevuelan la costa. Posible avistamiento de tortugas marinas en temporada."
+  },
+  "playa_el_yaque": {
+    "nombre": "Playa El Yaque",
+    "keywords": ["el yaque", "yaque", "kitesurf", "windsurf", "kite"],
+    "descripcion": "Capital mundial del kitesurf. Viento constante todo el año, aguas poco profundas, perfecta para deportes náuticos.",
+    "vialidad": "10 min desde el aeropuerto PMV. La más cercana al aeropuerto.",
+    "transporte": "Taxi desde aeropuerto ~5-8 USD. La ruta más corta de las 3 playas.",
+    "gastronomia": "Restaurantes y quioscos a orilla de playa. Ceviche fresco, mariscos, coctelería.",
+    "seguridad": "Muy segura durante el día. Zona con mucho turismo internacional.",
+    "mejor_momento": "Tarde (12-5pm) cuando el viento es más fuerte. Mañanas para principiantes.",
+    "actividades": "Kitesurf, windsurf, paddleboard, clases para principiantes disponibles.",
+    "viento": "Alisios constantes. Temporada alta de viento: diciembre a agosto."
+  },
+  "pampatar": {
+    "nombre": "Pampatar",
+    "keywords": ["pampatar", "castillo", "empanadas", "feria empanadas"],
+    "descripcion": "Pueblo costero histórico con el Castillo de San Carlos de Borromeo. Mezcla de historia, gastronomía y cultura local.",
+    "vialidad": "25-30 min desde el aeropuerto PMV.",
+    "transporte": "Taxi ~10-12 USD. También accesible en carro alquilado.",
+    "gastronomia": "Famosa feria de empanadas junto al malecón. Masa crujiente, guisos de cazón, caraotas, queso. Mariscos frescos en restaurantes del puerto.",
+    "seguridad": "Zona turística frecuentada. Precaución normal como cualquier área de playa.",
+    "mejor_momento": "Tarde-noche para la feria de empanadas y el malecón iluminado.",
+    "actividades": "Visitar el Castillo de San Carlos, malecón, fotografía histórica, gastronomía.",
+    "historia": "Castillo de San Carlos de Borromeo del siglo XVII. Una de las fortalezas coloniales mejor conservadas de Venezuela."
+  },
+  "aeropuerto_pmv": {
+    "nombre": "Aeropuerto Internacional Del Caribe Santiago Mariño (PMV)",
+    "keywords": ["aeropuerto", "pmv", "santiago mariño", "llegar", "aterrizaje"],
+    "descripcion": "Aeropuerto principal de la isla. Bien conectado con las tres playas principales.",
+    "distancias": {
+      "el_yaque": "10 min / ~5-8 USD taxi",
+      "pampatar": "25-30 min / ~10-12 USD taxi",
+      "el_agua": "35-40 min / ~15-20 USD taxi"
+    },
+    "transporte": "Taxis en fila a la salida del terminal. Acuerda el precio ANTES de subir. No hay Uber en la isla.",
+    "consejos": "Cambia divisas en el aeropuerto o usa cajeros. Ten efectivo para taxis pequeños.",
+    "alquiler": "Agencias de alquiler de carros disponibles en el terminal. Recomendado para explorar la isla con libertad."
+  },
+  "emergencias": {
+    "nombre": "Emergencias y Seguridad",
+    "keywords": ["emergencia", "emergencias", "911", "policía", "bomberos", "accidente"],
+    "numero_emergencias": "911",
+    "policia_turistica": "PENDIENTE VERIFICAR - Consulta en tu hotel",
+    "bomberos": "PENDIENTE VERIFICAR - Llama al 911",
+    "consejos_seguridad": [
+      "No exhibas objetos de valor en la playa",
+      "Acuerda precio de taxi antes de subir",
+      "Evita zonas poco iluminadas de noche",
+      "Mantén documentos en lugar seguro",
+      "El 911 funciona en toda la isla"
+    ]
+  },
+  "logica_fuera_ambito": {
+    "plantilla": "De [LUGAR/TEMA] no te puedo dar info verificada ahorita, pana. Pero si buscas [ALTERNATIVA], te cuento...",
+    "alternativas": ["Playa El Agua", "Playa El Yaque", "Pampatar"]
+  }
+}
